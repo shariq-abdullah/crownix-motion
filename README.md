@@ -1,14 +1,19 @@
-# Crownix Technologies — Software in motion
+# Crownix Technologies
 
-Enhanced studio website for **Crownix Technologies** (Islamabad, Pakistan).
+[Visit the website](https://shariq-abdullah.github.io/crownix-motion/) · [Explore robotic process automation](https://shariq-abdullah.github.io/crownix-motion/services/rpa.html)
 
-## Highlights
-- **Services updated:** Added **RPA (Robotic Process Automation)** and removed Quality Assurance.
-- **Interactive Work Demos:** JobHunter AI, SmartAgri, and **InvoiceFlow AI** (RPA pipeline simulator).
-- **RPA Impact Estimator:** Live sliders to estimate weekly/annual hours reclaimed.
-- **Hero Motion Controls:** Switch between Cobalt knot, Silver orbit, and Ember fold 3D sculptures, with pause/resume motion control.
-- **GitHub-ready:** 100% static single-file `index.html` with zero backend, OpenAI, or Cloudflare dependencies.
+The site includes a homepage and twelve service pages covering automation, AI, software engineering, design, delivery and QA. The invoice, SmartAgri and JobHunter AI demos run in the browser with sample data. The contact links prepare email and WhatsApp drafts for the visitor to send.
 
-## Contact
-- Email: `crownixtechnologies@gmail.com`
-- WhatsApp: `https://wa.me/923175972047`
+## Local preview
+
+From the repository root, run `python3 -m http.server 8000` and open [the local homepage](http://localhost:8000/).
+
+## Publishing
+
+GitHub Pages serves the repository root on `main`. The pages use relative paths, so keep the `services`, `art` and `type` directories alongside `index.html`. No package installation or build step is needed.
+
+- `style.css` controls layout, typography and animations.
+- `site.js` handles navigation, the invoice demo and contact links.
+- `motion.js` controls the homepage carousel, interactive previews, 3D media and showreel.
+
+Font licenses are included in `type/`.
