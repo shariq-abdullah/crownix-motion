@@ -3,122 +3,104 @@ const $ = (selector, root=document) => root.querySelector(selector);
 const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
 const clamp = (n,min=0,max=1) => Math.min(max,Math.max(n,min));
 const less = matchMedia("(prefers-reduced-motion: reduce)");
-const body = document.body;
-const cover=$(".sculpture");
-const movie = $(".object"), sculpt = $("#sculpt"), pauseButton = $(".motion");
+const portrait = matchMedia("(max-aspect-ratio: 4/5)");
 const demo = $("#demo"), reel = $("#reel");
-const supportsMp4 = !!movie.canPlayType('video/mp4; codecs="avc1.42E01E"');
-const small = matchMedia("(max-width: 680px)").matches || navigator.connection?.saveData;
-function asset(id) {
-  return "art/" + id + (supportsMp4 ? (small ? "-sm.mp4" : ".mp4") : ".webm");
-}
+const saveData = navigator.connection?.saveData || /(^|-)2g$/.test(navigator.connection?.effectiveType||"");
+let moving=!less.matches;
+function asset(id){return "art/"+id+"-sm.mp4"}
 function playbackButton(button,title,playing) {
-  const label = (playing ? "Pause " : "Play ") + title;
-  $("use",button).setAttribute("href",playing ? "#pause" : "#play");
-  button.setAttribute("aria-label",label);
-  button.title=label;
+ const label=(playing?"Pause ":"Play ")+title;
+ $("use",button).setAttribute("href",playing?"#pause":"#play");
+ button.setAttribute("aria-label",label);
+ button.title=label;
 }
-// The loop is a pre-rendered 3D model. A drag steps through its turntable frames.
-let moving=!less.matches, visible=false, drag=null, scene="knot", playId=0;
-movie.muted=true;
-function inPage(){return !document.hidden && !demo.open && !reel.open}
-function runCover(){
-  const id=++playId;
-  body.classList.toggle("still",!moving);
-  playbackButton(pauseButton,"motion",moving);
-  if(!moving || !visible || !inPage() || drag){
-    movie.pause();
-    return;
-  }
-  if (!movie.getAttribute("src")) movie.src=asset(scene);
-  movie.playbackRate=.79;
-  movie.play().catch(err=>{
-    if(id!==playId || err.name==="AbortError")return;
-    moving=false;
-    runCover();
-  });
-}
-pauseButton.addEventListener("click",()=>{moving=!moving;runCover()});
-less.addEventListener("change",()=>{moving=!less.matches;runCover()});
-new IntersectionObserver(([v])=>{visible=v.isIntersecting;runCover()}).observe(cover);
-function switchScene(btn) {
-  const next=btn.dataset.object;
-  if(scene===next)return;
-  const old=movie.cloneNode(false);
-  old.removeAttribute("src");
-  old.removeAttribute("autoplay");
-  sculpt.appendChild(old);
-  scene=next;
-  body.dataset.scene=scene;
-  $$(".choices button").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));
-  sculpt.setAttribute("aria-label",btn.getAttribute("aria-label")+". Drag horizontally to turn.");
-  movie.pause();
-  movie.removeAttribute("src");
-  movie.poster="art/"+scene+".webp";
-  movie.load();
-  if(moving&&!less.matches){
-    old.animate([{opacity:1,transform:"scale(1)"},{opacity:0,transform:"scale(.78) rotate(-12deg)"}],{duration:380,fill:"both",easing:"ease-in"}).onfinish=()=>old.remove();
-    movie.animate([{opacity:0,transform:"scale(.86) rotate(13deg)"},{opacity:1,transform:"none"}],{duration:650,easing:"cubic-bezier(.19,.74,.25,1)"});
-  }else old.remove();
-  runCover();
-}
-$$("[data-object]").forEach(btn=>btn.addEventListener("click",()=>switchScene(btn)));
-sculpt.addEventListener("pointerdown",e=>{
-  if(!e.isPrimary || e.button!==0)return;
-  sculpt.setPointerCapture(e.pointerId);
-  drag={start:e.clientX,time:movie.currentTime,id:e.pointerId};
-  if(!movie.getAttribute("src")){movie.preload="auto";movie.src=asset(scene)}
-  runCover();
-});
-sculpt.addEventListener("pointermove",e=>{
-  if(!drag || drag.id!==e.pointerId || !movie.duration)return;
-  const duration=movie.duration;
-  let target=(drag.time+(e.clientX-drag.start)*duration/sculpt.clientWidth)%duration;
-  movie.currentTime=(target+duration)%duration;
-});
-sculpt.addEventListener("lostpointercapture",()=>{drag=null;runCover()});
-runCover();
 
-// Service contours are drawn from closed parametric curves, one family per service.
-const wire=$("#wire"), panels=$$(".industry-choices button");
-let service=0, wireOn=false, time=0, lastFrame=0;
-const paths=Array.from({length:34},()=>{
-  const p=document.createElementNS("http://www.w3.org/2000/svg","path");
-  p.setAttribute("fill","none");
-  wire.appendChild(p);return p;
+const features=[
+ ["Software built<br>around the way<br>you work","We build custom applications and automate workflows with AI and UiPath.","Explore services","#services"],
+ ["From inbox<br>to SAP without<br>retyping","UiPath bots check invoices against purchase orders and flag exceptions for your team.","Explore RPA","services/rpa.html"],
+ ["Find answers<br>in your business<br>data","Give your team an AI assistant that finds answers in company documents and cites its sources.","Explore AI","services/ai.html"]
+];
+const hero=$("#home"), movie=$(".visual video"), copy=$("#pitch"),primary=$("#primary"),advance=$("#carousel-motion");
+const slides=$$(".visual",hero), tabs=$$(".segment",hero);
+let selected=0,elapsed=0,active=moving&&!saveData,visible=false,last=0,loop=0;
+function present(){
+ return visible&&!document.hidden&&!$("dialog[open]")&&!$("#nav.open")&&!$("#nav .trigger[aria-expanded=true]");
+}
+function runCover(){
+ const run=present()&&active;
+ hero.classList.toggle("frozen",!run);
+ if(run&&selected===0){
+   const source=portrait.matches?"art/portrait.mp4":"art/aperture.mp4";
+   if(movie.getAttribute("src")!==source){
+     movie.classList.remove("ready");
+     movie.muted=true;movie.src=source;
+   }
+   if(movie.paused)movie.play().catch(()=>{/* Keep the matching still on autoplay restrictions. */});
+ }else movie.pause();
+ if(run&&!loop){last=performance.now();loop=requestAnimationFrame(cycle)}
+ if(!run&&loop){cancelAnimationFrame(loop);loop=0}
+}
+movie.addEventListener("playing",()=>movie.classList.add("ready"));
+movie.addEventListener("error",()=>movie.classList.remove("ready"));
+function syncSlide(){
+ playbackButton(advance,"slideshow",active);
+ hero.style.setProperty("--progress",active?String(elapsed/12000):"1");
+ runCover();
+}
+function chooseSlide(i,manual=false){
+ selected=(i+slides.length)%slides.length;elapsed=0;
+ if(manual)active=false;
+ const [headline,message,cta,url]=features[selected];
+ slides.forEach((el,k)=>el.classList.toggle("active",selected===k));
+ tabs.forEach((el,k)=>el.setAttribute("aria-pressed",String(selected===k)));
+ $("h1",copy).innerHTML=headline+'<span>.</span>';
+ $("p",copy).textContent=message;
+ $("span",primary).textContent=cta;primary.href=url;
+ if(manual)$("#announcement").textContent=headline.replaceAll("<br>"," ")+". "+message;
+ if(moving)copy.animate([{transform:"translateY(14px)",opacity:.16},{transform:"none",opacity:1}],{duration:570,easing:"cubic-bezier(.22,.66,.25,1)"});
+ syncSlide();
+}
+function cycle(now){
+ if(!primary.matches(":focus-visible,:hover")){
+    elapsed+=Math.min(now-last,100);
+    if(elapsed>=12000)chooseSlide(selected+1);
+    hero.style.setProperty("--progress",String(elapsed/12000));
+ }
+ last=now;loop=requestAnimationFrame(cycle);
+}
+tabs.forEach((b,i)=>b.onclick=()=>chooseSlide(i,true));
+$("#prev").onclick=()=>chooseSlide(selected-1,true);
+$("#next").onclick=()=>chooseSlide(selected+1,true);
+advance.onclick=()=>{active=!active;syncSlide()};
+portrait.addEventListener("change",runCover);
+less.addEventListener("change",()=>{moving=!less.matches;active=moving&&!saveData;syncSlide()});
+new IntersectionObserver(([e])=>{visible=e.isIntersecting;runCover()}).observe(hero);
+const overlays=new MutationObserver(runCover);
+for(const el of $$("dialog,#nav,.trigger"))overlays.observe(el,{attributes:true,attributeFilter:["open","class","aria-expanded"]});
+syncSlide();
+let touchStart;
+hero.addEventListener("touchstart",e=>{
+ touchStart=e.touches.length===1&&!e.target.closest("button,a")?e.touches[0]:null;
+},{passive:true});
+hero.addEventListener("touchend",e=>{
+ if(!touchStart)return;
+ const dx=e.changedTouches[0].clientX-touchStart.clientX,dy=e.changedTouches[0].clientY-touchStart.clientY;
+ if(Math.abs(dx)>48 && Math.abs(dx)>1.6*Math.abs(dy))chooseSlide(selected+(dx>0?-1:1),true);
+ touchStart=null;
+},{passive:true});
+hero.addEventListener("touchcancel",()=>touchStart=null);
+hero.addEventListener("keydown",e=>{
+ if(["ArrowLeft","ArrowRight"].includes(e.key)){
+   e.preventDefault();chooseSlide(selected+(e.key==="ArrowLeft"?-1:1),true);
+ }
 });
-function contours(){
-  paths.forEach((p,i)=>{
-    const q=i/(paths.length-1),spin=q*2.9+time;
-    let d="";
-    for(let j=0;j<=88;j++){
-      const a=j/88*2*Math.PI;
-      const r=1+.085*Math.cos((service+2)*a+spin);
-      const x=Math.cos(a)*r*(service===1?114:83);
-      const y=Math.sin(a)*r*(service===2?34:70);
-      const u=.7*Math.sin(spin)+q;
-      const dx=250+236*(q-.5)+x*Math.cos(u)-y*Math.sin(u);
-      const dy=150+39*Math.sin(q*5.5+time+service)+x*Math.sin(u)+y*Math.cos(u);
-      d+=(j?"L":"M")+dx.toFixed(1)+" "+dy.toFixed(1);
-    }
-    p.setAttribute("d",d+"Z");
-  });
-}
-new IntersectionObserver(([e])=>{wireOn=e.isIntersecting}).observe(wire);
-function tick(t){
-  if(wireOn && moving && inPage() && t-lastFrame>40){
-    time+=Math.min(t-lastFrame,60)/1800;lastFrame=t;contours();
-  }
-  requestAnimationFrame(tick);
-}
-contours();requestAnimationFrame(tick);
 const reveal=new IntersectionObserver(entries=>{
- for (let entry of entries) if(entry.isIntersecting) {
-   if(moving && !less.matches)entry.target.animate([{transform:"translateY(38px)",opacity:.15},{transform:"translateY(0)",opacity:1}],{duration:850,easing:"cubic-bezier(.17,.84,.32,1)"});
+ for(const entry of entries)if(entry.isIntersecting){
+   if(moving)entry.target.animate([{transform:"translateY(18px)",opacity:.4},{transform:"none",opacity:1}],{duration:610,easing:"cubic-bezier(.21,.71,.28,1)"});
    reveal.unobserve(entry.target);
  }
-},{threshold:.06});
-$$(".areas article,.projects article,.about .split,.queue,footer h2").forEach(el=>reveal.observe(el));
+},{threshold:.04});
+$$(".story,.service-grid article,.about,.industry-body,.queue").forEach(el=>reveal.observe(el));
 // Sample previews never collect personal or farm information.
 const jobExamples=[
  ["Product designer",["Figma","Prototyping","UX"]],
@@ -168,7 +150,7 @@ for(const dialog of [demo,reel]){
 const controls=$("#toggle-reel"), progress=$("#scrubber"), clock=$("#clock"), chapters=$("#chapters");
 let playing=false, position=0, start=0, raf=0, lastCut=-1;
 const duration=24;
-const card = key=>'<div class="mock-stage '+key+'">'+$(".project-view."+key).innerHTML.split('<span class="try">')[0]+'</div>';
+const card = key=>'<div class="mock-stage '+key+'">'+$("#reel-"+key).innerHTML+'</div>';
 const film=[
  [0,"hero-cut","<h2>Software<br><em>in motion.</em></h2>","knot"],
  [3.5,"product-cut","<h2>Find a role <em>that fits.</em></h2>"+card("jobs")],
@@ -252,53 +234,12 @@ document.addEventListener("visibilitychange",()=>{
  if(document.hidden && playing)play(false);
  runCover();
 });
-// The carousel only advances while it is visible.
-const features=[["city","Enterprise software","for the AI era.","We build custom applications and use AI and robotic process automation (RPA) to reduce repetitive work.","Explore services","#services","Software engineering","Software"],["automation","Automate your","daily operations.","Our UiPath bots move data between email, Excel and SAP, leaving approvals and exceptions with your team.","Explore RPA","services/rpa.html","RPA & automation","RPA"],["chip","Turn business data","into decisions.","We connect your data sources and build AI tools that find answers in documents, support tickets and reports.","Explore AI solutions","services/ai.html","AI & data","AI & data"]];
-const hero=$("#home"), copy=$("#pitch"), primary=$("#primary"), advance=$("#carousel-motion");
-const slides=$$(".photo",hero), tabs=$$(".segment",hero);
-let selected=0, elapsed=0, active=!less.matches, onScreen=true, last=0;
-function chooseSlide(i,manual=false){
- selected=i;elapsed=0;
- if(manual)active=false;
- const data=features[i];
- slides.forEach((el,k)=>el.classList.toggle("active",i===k));
- tabs.forEach((el,k)=>el.setAttribute("aria-pressed",String(i===k)));
- $("h1",copy).innerHTML=data[1]+"<br><span>"+data[2]+"</span>";
- $("p",copy).textContent=data[3];
- primary.textContent=data[4];primary.href=data[5];
- if(!less.matches)copy.animate([{transform:"translateY(20px)",opacity:.25},{transform:"translateY(0)",opacity:1}],{duration:680,easing:"cubic-bezier(.2,.78,.2,1)"});
- syncSlide();
-}
-function syncSlide(){
- playbackButton(advance,"slideshow",active);
- hero.classList.toggle("frozen",!active || !onScreen);
- hero.style.setProperty("--progress",active?String(elapsed/12000):"1");
-}
-function cycle(now){
- if(active && onScreen && inPage() && !$("#nav .trigger[aria-expanded=true]") && !$("#nav").classList.contains("open") && !$(".intro .cta:focus-within")){
-  elapsed+=Math.min(now-last,90);
-  if(elapsed>=12000)chooseSlide((selected+1)%slides.length);
-  hero.style.setProperty("--progress",String(elapsed/12000));
- }
- last=now;requestAnimationFrame(cycle);
-}
-tabs.forEach((b,i)=>b.onclick=()=>chooseSlide(i,true));
-advance.onclick=()=>{active=!active;syncSlide()};
-less.addEventListener("change",()=>{active=!less.matches;syncSlide()});
-new IntersectionObserver(([e])=>{onScreen=e.isIntersecting;syncSlide()}).observe(hero);
-syncSlide();requestAnimationFrame(cycle);
-let touchStart;
-hero.addEventListener("touchstart",e=>touchStart=e.touches[0],{passive:true});
-hero.addEventListener("touchend",e=>{
- if(!touchStart)return;
- const dx=e.changedTouches[0].clientX-touchStart.clientX,dy=e.changedTouches[0].clientY-touchStart.clientY;
- if(Math.abs(dx)>60 && Math.abs(dx)>1.6*Math.abs(dy))chooseSlide((selected+(dx>0?2:1))%3,true);
- touchStart=null;
-},{passive:true});
+
+const panels=$$(".industry-choices button");
 const examples=[["finance","Finance & accounting","Check invoices before posting","Compare invoice records with purchase orders and send mismatches to a finance manager before they reach the accounting system.","invoice","Try the invoice demo"],["retail","Retail & e-commerce","Keep orders and stock in sync","Connect online orders with warehouse stock. When an item is unavailable, staff can spot the affected orders and offer a replacement before dispatch.","commerce","Explore e-commerce"],["agriculture","Agriculture","Compare costs across fields","Bring expenses and crop stages into a single view so farm managers can compare fields and decide which crop needs attention.","farm","Try SmartAgri"],["recruitment","Recruitment & HR","Match skills to vacancies","Compare the skills in a CV with role requirements and show the reasons behind each match so recruiters can make the final decision.","jobs","Try JobHunter AI"]];
 function chooseIndustry(i){
- if(i<0)return;
- service=i;contours();
+ if(i<0||i>=panels.length)return;
+ $("#sector-photo").src="art/"+["city","chip","harvest","developer"][i]+".webp";
  panels.forEach((p,j)=>p.setAttribute("aria-pressed",String(i===j)));
  const [,,heading,details,target,action]=examples[i];
  const root=$("#usecase");
@@ -314,7 +255,23 @@ function chooseIndustry(i){
  if(moving)root.animate([{opacity:.3,transform:"translateX(9px)"},{opacity:1,transform:"none"}],{duration:370});
 }
 function industryAtHash(){chooseIndustry(panels.findIndex(p=>"#"+p.id===location.hash))}
-panels.forEach((p,i)=>p.onclick=()=>{chooseIndustry(i);history.replaceState(null,"","#"+p.id)});
+panels.forEach((p,i)=>p.onclick=()=>{
+ chooseIndustry(i);history.replaceState(null,"","#"+p.id);
+ if(innerWidth<=760&&$("#usecase").getBoundingClientRect().bottom>innerHeight) {
+   $(".industry-choices").scrollIntoView({block:"start"});
+ }
+});
 $$('a[href^="#industry-"]').forEach(a=>a.addEventListener("click",()=>chooseIndustry(panels.findIndex(p=>"#"+p.id===a.hash))));
 window.addEventListener("hashchange",industryAtHash);
 industryAtHash();
+
+function projectAtHash(){
+ if(demo.open||reel.open)return;
+ if(location.hash==="#jobhunter"||location.hash==="#smartagri")example(location.hash==="#jobhunter"?"jobs":"farm");
+ if(location.hash==="#showreel")$("#watch").click();
+}
+for(const dialog of [reel,demo])dialog.addEventListener("close",()=>{
+ if(["#jobhunter","#smartagri","#showreel"].includes(location.hash))history.replaceState(null,"",location.pathname+location.search);
+});
+addEventListener("hashchange",projectAtHash);
+projectAtHash();
