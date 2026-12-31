@@ -236,12 +236,20 @@ document.addEventListener("visibilitychange",()=>{
 });
 
 const panels=$$(".industry-choices button");
-const examples=[["finance","Finance & accounting","Check invoices before posting","Compare invoice records with purchase orders and send mismatches to a finance manager before they reach the accounting system.","invoice","Try the invoice demo"],["retail","Retail & e-commerce","Keep orders and stock in sync","Connect online orders with warehouse stock. When an item is unavailable, staff can spot the affected orders and offer a replacement before dispatch.","commerce","Explore e-commerce"],["agriculture","Agriculture","Compare costs across fields","Bring expenses and crop stages into a single view so farm managers can compare fields and decide which crop needs attention.","farm","Try SmartAgri"],["recruitment","Recruitment & HR","Match skills to vacancies","Compare the skills in a CV with role requirements and show the reasons behind each match so recruiters can make the final decision.","jobs","Try JobHunter AI"]];
+const examples=[
+ ["Check invoices before posting","Match invoices to purchase orders and flag differences for a finance manager to review before posting to SAP.","invoice","Try the invoice demo"],
+ ["Keep orders and stock in sync","Connect your store to the warehouse so staff can offer a replacement before an out-of-stock order ships.","commerce","Explore e-commerce"],
+ ["Compare costs across fields","See spending and crop stages side by side to decide which fields need attention first.","farm","Try SmartAgri"],
+ ["Match skills to vacancies","Compare a CV with the role requirements and show recruiters which skills match and where the gaps are.","jobs","Try JobHunter AI"]
+];
 function chooseIndustry(i){
  if(i<0||i>=panels.length)return;
- $("#sector-photo").src="art/"+["city","chip","harvest","developer"][i]+".webp";
+ const thumb=$("img",panels[i]), photo=$("#sector-photo");
+ photo.src=thumb.src;
+ photo.alt=thumb.dataset.description;
+ $("#industries").dataset.sector=panels[i].id.slice("industry-".length);
  panels.forEach((p,j)=>p.setAttribute("aria-pressed",String(i===j)));
- const [,,heading,details,target,action]=examples[i];
+ const [heading,details,target,action]=examples[i];
  const root=$("#usecase");
  $("h3",root).textContent=heading;
  $("p",root).textContent=details;
@@ -252,7 +260,10 @@ function chooseIndustry(i){
  if(demoAction){link.onclick=()=>example(target);link.setAttribute("aria-haspopup","dialog")}
  else link.href=target==="invoice"?"#invoice":"services/"+target+".html";
  $(".text-link",root).replaceWith(link);
- if(moving)root.animate([{opacity:.3,transform:"translateX(9px)"},{opacity:1,transform:"none"}],{duration:370});
+ if(moving){
+   photo.animate([{opacity:.55},{opacity:1}],{duration:360});
+   root.animate([{opacity:.3,transform:"translateX(9px)"},{opacity:1,transform:"none"}],{duration:370});
+ }
 }
 function industryAtHash(){chooseIndustry(panels.findIndex(p=>"#"+p.id===location.hash))}
 panels.forEach((p,i)=>p.onclick=()=>{
