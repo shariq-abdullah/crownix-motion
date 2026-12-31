@@ -6,12 +6,23 @@
 <title>Crownix Technologies | Software Engineering, RPA & AI</title>
 <meta name="description" content="Explore custom software development, UiPath robotic process automation, AI integration and cloud services from Crownix Technologies in Islamabad.">
 <meta name="theme-color" content="#040913">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Crownix Technologies | Software, RPA &amp; AI">
+<meta property="og:description" content="Custom software, UiPath automation, AI and cloud services from Islamabad.">
+<meta property="og:url" content="https://shariq-abdullah.github.io/crownix-motion/">
+<meta property="og:image" content="https://shariq-abdullah.github.io/crownix-motion/art/share.jpg">
+<meta property="og:image:width" content="1664">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Blue and gold light trails from the Crownix Technologies homepage">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://shariq-abdullah.github.io/crownix-motion/">
 <link rel="icon" href="mark.svg">
 <link rel="preload" href="type/Inter_700Bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="type/Inter_400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="art/portrait.webp" media="(max-aspect-ratio: 4/5)" as="image">
 <link rel="preload" href="art/aperture.webp" media="(min-aspect-ratio: 4/5)" as="image">
-<link rel="stylesheet" href="style.css?v=aperture1">
+<link rel="stylesheet" href="style.css?v=upgrade2">
 <script defer src="site.js?v=aperture1"></script>
 <script src="motion.js?v=aperture1" defer></script>
 </head>
@@ -83,6 +94,11 @@
  <div id="announcement" class="sr" aria-live="polite"></div>
 </section>
 
+<div class="facts"><ul class="wrap">
+<li><a href="#services"><b>12</b><span>services, from consulting to QA</span></a></li>
+<li><a href="#industries"><b>4</b><span>industries with practical examples</span></a></li>
+<li><a href="#work"><b>3</b><span>demos you can try in your browser</span></a></li>
+</ul></div>
 <section id="work" class="section wrap">
  <div class="heading"><h2>Featured work</h2>
   <button class="watch" id="watch" aria-haspopup="dialog"><span><svg aria-hidden="true"><use href="#play"/></svg></span>Play showreel</button>
@@ -157,6 +173,11 @@
   </div>
  </div>
 </section>
+<section class="section project-steps" id="process"><div class="wrap"><div class="heading"><h2>How a project runs</h2></div><ol>
+ <li><h3>Watch</h3><p>We watch your team carry out one task and note where time goes.</p></li>
+ <li><h3>Prototype</h3><p>We turn that workflow into something you can click through.</p></li>
+ <li><h3>Test</h3><p>The people who do the work try it and tell us what’s wrong.</p></li>
+ <li><h3>Roll out</h3><p>We refine it, then put it into daily use.</p></li></ol></div></section>
 <section class="section rpa" id="invoice"><div class="wrap split">
 <div><div class="kicker">RPA in action</div><h2>From inbox to SAP</h2>
 <p>A UiPath bot can check invoices against purchase orders before they reach SAP. Run this simulation to see which invoices pass and which need a person to review them.</p>
@@ -165,6 +186,10 @@
 <table><thead><tr><th>Invoice</th><th>Order</th><th>Status</th></tr></thead><tbody><tr><td>INV-201</td><td>PO-276</td><td><span class="status">Queued</span></td></tr><tr><td>INV-202</td><td>Missing</td><td><span class="status">Queued</span></td></tr><tr><td>INV-203</td><td>PO-279</td><td><span class="status">Queued</span></td></tr></tbody></table>
 <div class="row"><button class="btn" id="run">Run demo</button><p id="report" role="status">3 invoices ready to check</p></div>
 </div></div></section>
+<section class="section wrap faq" id="faq"><h2>Common questions</h2><div><details><summary>Where do we start?</summary><p>Pick one task that takes too long. Send us a short description by email or WhatsApp.</p></details>
+ <details><summary>What should I include in my message?</summary><p>The task, who does it, which systems it touches and what you’d like to change.</p></details>
+ <details><summary>Can you connect to the systems we already use?</summary><p>Integration is one of our services. Tell us which systems you have so we can check what’s possible.</p></details>
+ <details><summary>Are the demos real client projects?</summary><p>No. They are simulations and prototypes that run on sample data.</p></details></div></section>
 </main>
 <footer id="contact"><div class="wrap"><div class="split section">
  <div><h2>Let’s talk about<br>your project.</h2><p>Tell us what you’d like to build, connect or automate.</p>
@@ -175,6 +200,22 @@
  <div class="cta"><a id="email" class="btn" href="mailto:crownixtechnologies@gmail.com">Draft email</a><a id="whatsapp" class="btn line" target="_blank" rel="noopener noreferrer" href="https://wa.me/923175972047">Open WhatsApp</a></div>
  <small>Review and send your message in the app you choose.</small></div>
 </div><div class="end">    <a class="logo" href="#home" aria-label="Crownix Technologies home"><svg aria-hidden="true"><use href="#mark"/></svg><span>Crownix<small>TECHNOLOGIES</small></span></a><div><a href="#services">Services</a><a href="#industries">Industries</a><a href="#work">Our work</a><a href="#about">About us</a></div><a href="#content">Back to top</a></div></div></footer>
+<div class="dock" id="dock" role="group" aria-label="Project contact options"><a href="#inquiry">Start a project</a><a href="https://wa.me/923175972047" target="_blank" rel="noopener noreferrer">WhatsApp</a></div>
+<script>
+// Show the quick actions between the opening film and the contact form.
+if ("IntersectionObserver" in window) {
+ const bar = document.getElementById("dock");
+ const visibleSections = new Set();
+ const monitor = new IntersectionObserver(entries => {
+   for(const entry of entries) {
+     if (entry.isIntersecting) visibleSections.add(entry.target);
+     else visibleSections.delete(entry.target);
+   }
+   bar.classList.toggle("on",visibleSections.size === 0);
+ });
+ for(const id of ["home","contact"]) monitor.observe(document.getElementById(id));
+}
+</script>
 <dialog id="demo" aria-labelledby="demo-title">
  <button class="close" aria-label="Close demo"><svg aria-hidden="true"><use href="#close"/></svg></button>
  <div class="demo-content"></div>
