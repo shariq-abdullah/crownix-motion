@@ -1,13 +1,10 @@
 "use strict";
 const $ = (selector, root=document) => root.querySelector(selector);
 const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
-const clamp = (n,min=0,max=1) => Math.min(max,Math.max(n,min));
 const less = matchMedia("(prefers-reduced-motion: reduce)");
 const portrait = matchMedia("(max-aspect-ratio: 4/5)");
-const demo = $("#demo"), reel = $("#reel");
 const saveData = navigator.connection?.saveData || /(^|-)2g$/.test(navigator.connection?.effectiveType||"");
 let moving=!less.matches;
-function asset(id){return "art/"+id+"-sm.mp4"}
 function playbackButton(button,title,playing) {
  const label=(playing?"Pause ":"Play ")+title;
  $("use",button).setAttribute("href",playing?"#pause":"#play");
@@ -16,8 +13,8 @@ function playbackButton(button,title,playing) {
 }
 
 const features=[
- ["Software built<br>around the way<br>you work","We build custom applications and automate workflows with AI and UiPath.","Explore services","#services"],
- ["From inbox<br>to SAP without<br>retyping","UiPath bots check invoices against purchase orders and flag exceptions for your team.","Explore RPA","services/rpa.html"],
+ ["Software built<br>around the way<br>you work","Crownix builds web and mobile applications, connects business systems and automates workflows with UiPath and AI.","Explore services","#services"],
+ ["Automation for<br>everyday<br>operations","Connect email, Excel and SAP with UiPath robots that handle routine steps and flag exceptions for your team.","Explore RPA","services/rpa.html"],
  ["Find answers<br>in your business<br>data","Give your team an AI assistant that finds answers in company documents and cites its sources.","Explore AI","services/ai.html"]
 ];
 const hero=$("#home"), movie=$(".visual video"), copy=$("#pitch"),primary=$("#primary"),advance=$("#carousel-motion");
@@ -100,147 +97,15 @@ const reveal=new IntersectionObserver(entries=>{
    reveal.unobserve(entry.target);
  }
 },{threshold:.04});
-$$(".story,.service-grid article,.about,.industry-body,.queue").forEach(el=>reveal.observe(el));
-// Sample previews never collect personal or farm information.
-const jobExamples=[
- ["Product designer",["Figma","Prototyping","UX"]],
- ["Frontend developer",["React","TypeScript","CSS"]],
- ["Automation developer",["UiPath","Excel","APIs"]]
-];
-const fields=[
- ["North","Wheat","8 acres","Flowering",48400],
- ["East","Maize","5 acres","Seedling",17300],
- ["South","Chickpea","4 acres","Pod fill",12800]
-];
-const preview=$(".demo-content");
-function example(kind){
- const jobs=kind==="jobs";
- const labels=jobs?["Design","Frontend","Automation"]:fields.map(f=>f[0]);
- preview.dataset.kind=kind;
- preview.innerHTML='<h2 id="demo-title">'+(jobs?"JobHunter AI":"SmartAgri")+'</h2><p>'+
-  (jobs?"Choose a sample CV to see which role best fits its skills.":"Choose a field to see its crop, growth stage and recorded costs.")+
-  '</p><fieldset><legend>'+(jobs?"Sample CV":"Field")+'</legend>'+labels.map((title,i)=>
-  '<label><input type="radio" name="choice" value="'+i+'" '+(i===0?'checked':'')+'><span>'+title+'</span></label>').join("")+
-  '</fieldset><div class="result" aria-live="polite"></div><small>Interactive preview with sample data.</small>';
- const result=$(".result",preview);
- function select(){
-   const idx=Number($("input:checked",preview).value);
-   if(jobs){
-     const [title,skills]=jobExamples[idx];
-     result.innerHTML='<h3>'+title+'</h3><p>Remote · Full time</p><dl><dt>Required skills matched</dt><dd>'+skills.length+' of 3</dd></dl><p>'+skills.join(" · ")+'</p>';
-   }else{
-     const [name,crop,area,stage,cost]=fields[idx];
-     result.innerHTML='<h3>'+name+' field</h3><dl><dt>Crop</dt><dd>'+crop+'</dd><dt>Area</dt><dd>'+area+'</dd><dt>Growth stage</dt><dd>'+stage+'</dd><dt>Costs to date</dt><dd>PKR '+cost.toLocaleString("en-US")+'</dd></dl>';
-   }
-   if(moving) result.animate([{transform:"translateY(6px)",opacity:.6},{transform:"none",opacity:1}],{duration:280});
- }
- $("fieldset",preview).onchange=select;
- select();
- demo.showModal();
- runCover();
-}
-$$("[data-project]").forEach(button=>button.onclick=()=>example(button.dataset.project));
-for(const dialog of [demo,reel]){
- $(".close",dialog).onclick=()=>dialog.close();
- dialog.addEventListener("click",evt=>{if(evt.target===dialog)dialog.close()});
- dialog.addEventListener("close",runCover);
-}
-
-// Silent 24-second typographic film. All cuts share one seekable clock.
-const controls=$("#toggle-reel"), progress=$("#scrubber"), clock=$("#clock"), chapters=$("#chapters");
-let playing=false, position=0, start=0, raf=0, lastCut=-1;
-const duration=24;
-const card = key=>'<div class="mock-stage '+key+'">'+$("#reel-"+key).innerHTML+'</div>';
-const film=[
- [0,"hero-cut","<h2>Software<br><em>in motion.</em></h2>","knot"],
- [3.5,"product-cut","<h2>Find a role <em>that fits.</em></h2>"+card("jobs")],
- [8,"product-cut","<h2>Follow each <em>field.</em></h2>"+card("farm")],
- [12.5,"workflow",'<h2>RPA <em>in action.</em></h2><div class="process"><span>Invoice</span><i></i><span>Read</span><i></i><span>Record</span></div>'],
- [16.5,"hero-cut","<h2>Built in<br><em>Islamabad.</em></h2>","ember"],
- [20.5,"brand-cut",'<svg><use href="#mark"/></svg><h2>Crownix</h2><p>Technologies</p>']
-];
-film.forEach(([s,style,html,id])=>{
- const el=document.createElement("div");
- el.hidden=true;
- el.className="scene "+style;
- el.innerHTML=(id?'<video muted playsinline loop disablepictureinpicture poster="art/'+id+'.webp" data-id="'+id+'"></video>':'')+html;
- chapters.append(el);
-});
-const cuts=$$(".scene");
-function stamp(sec){return "00:"+String(Math.floor(sec)).padStart(2,"0")}
-function frame(seek=false){
- const idx=film.findLastIndex(row=>row[0]<=position);
- const el=cuts[idx], vid=$("video",el);
- const t=position-film[idx][0], fraction=t/((film[idx+1]?.[0]||duration)-film[idx][0]);
- if(lastCut!==idx){
-   if(lastCut>=0){cuts[lastCut].hidden=true;$("video",cuts[lastCut])?.pause()}
-   el.hidden=false;lastCut=idx;seek=true;
- }
- if(vid){
-   if(!vid.getAttribute("src")){vid.muted=true;vid.src=asset(vid.dataset.id)}
-   if(seek)vid.currentTime=t;
-   if(playing && vid.paused)vid.play().catch(()=>{});
-   if(!playing)vid.pause();
-   vid.style.transform="scale("+(1.1+.58*fraction)+") rotate("+(fraction*13)+"deg)";
- }
- const ring=$(".ring",el);
- if(ring){ring.style.animation="none";ring.style.strokeDashoffset=80*Math.pow(1-clamp(t/2.4),3)}
- const heading=$("h2",el);
- const factor=1-Math.pow(1-clamp(t/.67),4);
- heading.style.transform="translateY("+(1-factor)*7+"vh) scale("+(.90+factor*.1+fraction*.036)+")";
- heading.style.opacity=.18+factor*.82;
- const mock=$(".mock-stage",el);
- if(mock)mock.style.transform="translate("+Math.pow(1-clamp(t/.92),3)*70+"vw,"+Math.sin(fraction*Math.PI*2)*1.5+"vh) rotate("+(8-15*fraction)+"deg)";
- $$(".process span,.process i",el).forEach((v,i)=>{
-   const f=1-Math.pow(1-clamp((t-.35-i*.41)/.65),3);
-   v.style.opacity=f;v.style.transform="translateY("+(1-f)*34+"px)";
- });
- progress.value=position;
- progress.style.setProperty("--seek",position/duration*100+"%");
- progress.setAttribute("aria-valuetext",stamp(position)+" of 00:24");
- clock.textContent=stamp(position)+" / 00:24";
-}
-function animateReel(t){
- if(!playing)return;
- position=clamp((t-start)/1000,0,duration);
- if(position>=duration){play(false);return}
- frame();
- raf=requestAnimationFrame(animateReel);
-}
-function play(on){
- cancelAnimationFrame(raf);
- if(on && position>=duration)position=0;
- playing=on;playbackButton(controls,"showreel",on);
- if(!on && position>=duration){controls.title="Replay showreel";controls.setAttribute("aria-label","Replay showreel")}
- start=performance.now()-position*1000;
- frame(true);
- if(on)raf=requestAnimationFrame(animateReel);
-}
-function seek(sec){position=clamp(sec,0,duration);start=performance.now()-position*1000;frame(true)}
-progress.oninput=()=>seek(Number(progress.value));
-controls.onclick=()=>play(!playing);
-chapters.onclick=()=>play(!playing);
-$("#watch").onclick=()=>{
- position=0;reel.showModal();runCover();play(true);
-};
-reel.addEventListener("keydown",evt=>{
- if(evt.code==="Space" && !evt.target.closest("button")){evt.preventDefault();play(!playing)}
- if(evt.target!==progress && (evt.key==="ArrowLeft"||evt.key==="ArrowRight")){
-   evt.preventDefault();seek(position+(evt.key==="ArrowRight"?2:-2))
- }
-});
-reel.addEventListener("close",()=>play(false));
-document.addEventListener("visibilitychange",()=>{
- if(document.hidden && playing)play(false);
- runCover();
-});
+$$(".service-grid article,.about,.industry-body").forEach(el=>reveal.observe(el));
+document.addEventListener("visibilitychange",runCover);
 
 const panels=$$(".industry-choices button");
 const examples=[
- ["Check invoices before posting","Match invoices to purchase orders and flag differences for a finance manager to review before posting to SAP.","invoice","Try the invoice demo"],
+ ["Check invoices before posting","Match invoices to purchase orders and flag differences for a finance manager to review before posting to SAP.","rpa","Explore RPA services"],
  ["Keep orders and stock in sync","Connect your store to the warehouse so staff can offer a replacement before an out-of-stock order ships.","commerce","Explore e-commerce"],
- ["Compare costs across fields","See spending and crop stages side by side to decide which fields need attention first.","farm","Try SmartAgri"],
- ["Match skills to vacancies","Compare a CV with the role requirements and show recruiters which skills match and where the gaps are.","jobs","Try JobHunter AI"]
+ ["Compare costs across fields","See spending and crop stages side by side to decide which fields need attention first.","data","Explore data analytics"],
+ ["Coordinate interviews","Connect your hiring platform and calendars so recruiters can schedule interviews, update candidates and avoid double bookings.","integrations","Explore system integration"]
 ];
 function chooseIndustry(i){
  if(i<0||i>=panels.length)return;
@@ -253,36 +118,32 @@ function chooseIndustry(i){
  const root=$("#usecase");
  $("h3",root).textContent=heading;
  $("p",root).textContent=details;
- const demoAction=target==="jobs"||target==="farm";
- const link=document.createElement(demoAction?"button":"a");
+ const link=$(".text-link",root);
  link.textContent=action;
- link.className="text-link";
- if(demoAction){link.onclick=()=>example(target);link.setAttribute("aria-haspopup","dialog")}
- else link.href=target==="invoice"?"#invoice":"services/"+target+".html";
- $(".text-link",root).replaceWith(link);
+ link.href="services/"+target+".html";
  if(moving){
    photo.animate([{opacity:.55},{opacity:1}],{duration:360});
    root.animate([{opacity:.3,transform:"translateX(9px)"},{opacity:1,transform:"none"}],{duration:370});
  }
 }
-function industryAtHash(){chooseIndustry(panels.findIndex(p=>"#"+p.id===location.hash))}
-panels.forEach((p,i)=>p.onclick=()=>{
- chooseIndustry(i);history.replaceState(null,"","#"+p.id);
- if(innerWidth<=760&&$("#usecase").getBoundingClientRect().bottom>innerHeight) {
+// Older bookmarks still reach the closest published service or industry.
+const destinations=new Map([
+ ["#work","#services"],["#showreel","#home"],["#invoice","#industry-finance"],
+ ["#jobhunter","#industry-recruitment"],["#smartagri","#industry-agriculture"]
+]);
+function openSection(){
+ const target=destinations.get(location.hash);
+ if(target)history.replaceState(null,"",target);
+ const i=panels.findIndex(button=>"#"+button.id===location.hash);
+ if(i>=0)chooseIndustry(i);
+ if(target||i>=0)$(i>=0?"#industries":target).scrollIntoView({block:"start",behavior:"instant"});
+}
+panels.forEach((button,i)=>button.onclick=()=>{
+ chooseIndustry(i);
+ history.replaceState(null,"","#"+button.id);
+ if(innerWidth<=760&&$("#usecase").getBoundingClientRect().bottom>innerHeight){
    $(".industry-choices").scrollIntoView({block:"start"});
  }
 });
-$$('a[href^="#industry-"]').forEach(a=>a.addEventListener("click",()=>chooseIndustry(panels.findIndex(p=>"#"+p.id===a.hash))));
-window.addEventListener("hashchange",industryAtHash);
-industryAtHash();
-
-function projectAtHash(){
- if(demo.open||reel.open)return;
- if(location.hash==="#jobhunter"||location.hash==="#smartagri")example(location.hash==="#jobhunter"?"jobs":"farm");
- if(location.hash==="#showreel")$("#watch").click();
-}
-for(const dialog of [reel,demo])dialog.addEventListener("close",()=>{
- if(["#jobhunter","#smartagri","#showreel"].includes(location.hash))history.replaceState(null,"",location.pathname+location.search);
-});
-addEventListener("hashchange",projectAtHash);
-projectAtHash();
+window.addEventListener("hashchange",openSection);
+openSection();

@@ -22,9 +22,9 @@
 <link rel="preload" href="type/Inter_400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="art/portrait.webp" media="(max-aspect-ratio: 4/5)" as="image">
 <link rel="preload" href="art/aperture.webp" media="(min-aspect-ratio: 4/5)" as="image">
-<link rel="stylesheet" href="style.css?v=daylight1">
-<script defer src="site.js?v=aperture1"></script>
-<script src="motion.js?v=daylight1" defer></script>
+<link rel="stylesheet" href="style.css?v=focus1">
+<script defer src="site.js?v=focus1"></script>
+<script src="motion.js?v=focus1" defer></script>
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -32,12 +32,8 @@
  <symbol id="play" viewBox="0 0 24 24"><path d="M6 5.02a1.7 1.7 0 0 1 2.58-1.46l12 6.98a1.69 1.69 0 0 1 0 2.92l-12 6.98A1.7 1.7 0 0 1 6 19Z"/></symbol>
  <symbol id="pause" viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1.2"/><rect x="14" y="4" width="5" height="16" rx="1.2"/></symbol>
  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
- <symbol id="sun" viewBox="0 0 44 44"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="22" cy="22" r="10"/><path d="M22 2v5m0 30v5M2 22h5m30 0h5M8 8l3.6 3.6m20.8 20.8L36 36M8 36l3.6-3.6m20.8-20.8L36 8"/></g></symbol>
- <symbol id="leaf" viewBox="0 0 32 32"><path d="M28 3C17 5 4 6 4 18q0 6 3 8L23 10 10 28C26 30 31 21 28 3Z"/></symbol>
- <symbol id="joblogo" viewBox="0 0 32 32"><path d="M4 13V3h10v4H8v6Zm14-10h10v10h-4V7h-6ZM4 19h4v6h6v4H4Zm20 0h4v10H18v-4h6Z"/><circle cx="16" cy="16" r="5"/></symbol>
  <symbol id="lens" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10.3" cy="10.3" r="7.1"/><path d="m15.5 15.5 6 6"/></g></symbol>
  <symbol id="chev" viewBox="0 0 26 48"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 2l21 22L2 46"/></symbol>
- <symbol id="out" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
  <symbol id="go" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
 </svg>
 <a class="skip" href="#content">Skip to content</a>
@@ -48,16 +44,15 @@
 <div class="columns"><div><strong>Automation & AI</strong><a href="services/rpa.html">Robotic Process Automation (RPA)</a><a href="services/ai.html">AI solutions & integration</a><a href="services/data.html">Data analytics & dashboards</a><a href="services/integrations.html">API & system integration</a></div><div><strong>Software engineering</strong><a href="services/software.html">Custom software development</a><a href="services/web.html">Web development</a><a href="services/mobile.html">Mobile app development</a><a href="services/commerce.html">E-commerce solutions</a></div><div><strong>Design & delivery</strong><a href="services/strategy.html">Technology consulting</a><a href="services/design.html">UI/UX & product design</a><a href="services/cloud.html">Cloud & DevOps</a><a href="services/qa.html">QA & test automation</a></div></div>
 <a class="all-link" href="#services">View all services</a>
 </div></div>
-<div><button class="trigger" aria-controls="sectors" aria-expanded="false">Industries</button>
-<div class="popup" id="sectors" hidden><a href="#industry-finance">Finance & accounting</a><a href="#industry-retail">Retail & e-commerce</a><a href="#industry-agriculture">Agriculture</a><a href="#industry-recruitment">Recruitment & HR</a></div></div>
-<a href="#work">Our work</a><a href="#about">About us</a>
+<a href="#industries">Industries</a>
+<a href="#process">How we work</a><a href="#about">About us</a>
 <a class="mobile-contact" href="#contact">Contact us</a>
 </nav>
 <div class="actions"><a class="contact-nav" href="#contact">Contact us</a><button id="find" aria-label="Search Crownix" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#lens"/></svg></button><button id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="nav"><i></i><i></i></button></div></div></header>
 <dialog id="search" aria-labelledby="lookup-heading">
  <div class="lookup-top"><h2 id="lookup-heading">Search Crownix</h2><button class="close" aria-label="Close search"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
- <label for="keyword" class="sr">Search services, industries and projects</label>
- <div class="search-box"><svg aria-hidden="true"><use href="#lens"/></svg><input type="search" id="keyword" autocomplete="off" placeholder="Try RPA, web or SmartAgri" autofocus></div>
+ <label for="keyword" class="sr">Search services and industries</label>
+ <div class="search-box"><svg aria-hidden="true"><use href="#lens"/></svg><input type="search" id="keyword" autocomplete="off" placeholder="Search for RPA, cloud or web development" autofocus></div>
  <p id="result-count" role="status"></p>
  <div id="matches"></div>
 </dialog>
@@ -75,7 +70,7 @@
  <div class="intro">
   <div id="pitch">
    <h1>Software built<br>around the way<br>you work<span>.</span></h1>
-   <p>We build custom applications and automate workflows with AI and UiPath.</p>
+   <p>Crownix builds web and mobile applications, connects business systems and automates workflows with UiPath and AI.</p>
   </div>
   <a class="btn" id="primary" href="#services"><span>Explore services</span><svg aria-hidden="true"><use href="#go"/></svg></a>
  </div>
@@ -94,44 +89,8 @@
  <div id="announcement" class="sr" aria-live="polite"></div>
 </section>
 
-<div class="facts"><ul class="wrap">
-<li><a href="#services"><b>12</b><span>services, from consulting to QA</span></a></li>
-<li><a href="#industries"><b>4</b><span>industries with practical examples</span></a></li>
-<li><a href="#work"><b>3</b><span>demos you can try in your browser</span></a></li>
-</ul></div>
-<section id="work" class="section wrap">
- <div class="heading"><h2>Featured work</h2>
-  <button class="watch" id="watch" aria-haspopup="dialog"><span><svg aria-hidden="true"><use href="#play"/></svg></span>Play showreel</button>
- </div>
- <div class="projects">
-  <a class="story" href="#invoice">
-   <img loading="lazy" src="art/finance.webp" width="623" height="623" alt="">
-   <span class="caption"><span>RPA simulation</span><strong>Checking invoices before they reach SAP</strong></span>
-   <svg aria-hidden="true"><use href="#out"/></svg>
-  </a>
-  <button class="story" data-project="jobs" aria-haspopup="dialog">
-   <img loading="lazy" src="art/developer.webp" width="623" height="623" alt="">
-   <span class="caption"><span>JobHunter AI · Prototype</span><strong>Finding roles that fit a candidate’s skills</strong></span>
-   <svg aria-hidden="true"><use href="#out"/></svg>
-  </button>
-  <button class="story" data-project="farm" aria-haspopup="dialog">
-   <img loading="lazy" src="art/harvest.webp" width="623" height="623" alt="">
-   <span class="caption"><span>SmartAgri · Prototype</span><strong>Tracking crops and costs across fields</strong></span>
-   <svg aria-hidden="true"><use href="#out"/></svg>
-  </button>
- </div>
-</section>
-<section id="about" class="section">
- <div class="wrap about">
-  <img src="art/islamabad.webp" loading="lazy" alt="A sunlit workspace overlooking leafy hillside neighborhoods" width="762" height="506">
-  <div><div class="kicker">About Crownix</div><h2>Software engineering<br>from Islamabad</h2>
-  <p>Crownix Technologies builds web and mobile applications, connects business systems and automates repetitive work.</p>
-  <p>We start by watching your team carry out one task. We turn that workflow into a prototype, test it with the people who use it and refine it before rollout.</p>
-  <a class="text-link" href="#contact">Talk to our team</a></div>
- </div>
-</section>
 <section id="services" class="wrap section">
- <div class="heading"><h2>Our services</h2></div>
+ <div class="heading"><h2>Our services</h2><a class="text-link" href="#inquiry">Discuss a project<svg aria-hidden="true"><use href="#go"/></svg></a></div>
  <div class="service-grid"><article>
    <img src="art/optics.webp" loading="lazy" alt="">
    <h3>Automation & AI</h3>
@@ -158,8 +117,10 @@
 <section id="industries" class="section">
  <div class="wrap industry">
   <div class="industry-intro">
-   <h2>Industries we serve</h2>
-   <div class="industry-choices" role="group" aria-label="Choose an industry">
+   <h2>We serve all industries</h2>
+   <a class="text-link sector-contact" href="#inquiry">Tell us about your industry<svg aria-hidden="true"><use href="#go"/></svg></a>
+   <h3 class="industry-label">Selected examples</h3>
+   <div class="industry-choices" role="group" aria-label="Explore industry examples">
     <button id="industry-finance" aria-pressed="true" aria-controls="usecase"><img src="art/accounts.webp" alt="" data-description="Checking an invoice against the figures on a laptop" width="623" height="623" loading="lazy"><span>Finance & accounting</span><svg aria-hidden="true"><use href="#go"/></svg></button>
     <button id="industry-retail" aria-pressed="false" aria-controls="usecase"><img src="art/orders.webp" alt="" data-description="A shop owner scanning an order for dispatch" width="623" height="623" loading="lazy"><span>Retail & <span class="nowrap">e-commerce</span></span><svg aria-hidden="true"><use href="#go"/></svg></button>
     <button id="industry-agriculture" aria-pressed="false" aria-controls="usecase"><img src="art/agronomy.webp" alt="" data-description="An agronomist using a tablet to check a wheat crop" width="623" height="623" loading="lazy"><span>Agriculture</span><svg aria-hidden="true"><use href="#go"/></svg></button>
@@ -170,31 +131,41 @@
    <img id="sector-photo" src="art/accounts.webp" width="623" height="623" loading="lazy" alt="Checking an invoice against the figures on a laptop">
    <div id="usecase" aria-live="polite"><h3>Check invoices before posting</h3>
     <p>Match invoices to purchase orders and flag differences for a finance manager to review before posting to SAP.</p>
-    <a class="text-link" href="#invoice">Try the invoice demo</a></div>
+    <a class="text-link" href="services/rpa.html">Explore RPA services</a></div>
   </div>
  </div>
 </section>
-<section class="section project-steps" id="process"><div class="wrap"><div class="heading"><h2>How a project runs</h2></div><ol>
- <li><h3>Watch</h3><p>We watch your team carry out one task and note where time goes.</p></li>
- <li><h3>Prototype</h3><p>We turn that workflow into something you can click through.</p></li>
- <li><h3>Test</h3><p>The people who do the work try it and tell us what’s wrong.</p></li>
- <li><h3>Roll out</h3><p>We refine it, then put it into daily use.</p></li></ol></div></section>
-<section class="section rpa" id="invoice"><div class="wrap split">
-<div><div class="kicker">RPA in action</div><h2>From inbox to SAP</h2>
-<p>A UiPath bot can check invoices against purchase orders before they reach SAP. Run this simulation to see which invoices pass and which need a person to review them.</p>
-<a class="text-link" href="services/rpa.html">Explore our RPA services</a></div>
-<div class="queue"><div class="row"><div><b>Invoice processing</b><span>Simulation with sample data</span></div><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="30" height="22" rx="5"/><path d="M20 4v7M1 20v5m38-5v5M13 19v4m14-4v4M16 28h8"/></svg></div>
-<table><thead><tr><th>Invoice</th><th>Order</th><th>Status</th></tr></thead><tbody><tr><td>INV-201</td><td>PO-276</td><td><span class="status">Queued</span></td></tr><tr><td>INV-202</td><td>Missing</td><td><span class="status">Queued</span></td></tr><tr><td>INV-203</td><td>PO-279</td><td><span class="status">Queued</span></td></tr></tbody></table>
-<div class="row"><button class="btn" id="run">Run demo</button><p id="report" role="status">3 invoices ready to check</p></div>
-</div></div></section>
-<section class="section wrap faq" id="faq"><h2>Common questions</h2><div><details><summary>Where do we start?</summary><p>Pick one task that takes too long. Send us a short description by email or WhatsApp.</p></details>
- <details><summary>What should I include in my message?</summary><p>The task, who does it, which systems it touches and what you’d like to change.</p></details>
- <details><summary>Can you connect to the systems we already use?</summary><p>Integration is one of our services. Tell us which systems you have so we can check what’s possible.</p></details>
- <details><summary>Are the demos real client projects?</summary><p>No. They are simulations and prototypes that run on sample data.</p></details></div></section>
+<section class="section project-steps" id="process"><div class="wrap">
+ <div class="heading"><h2>How we work</h2></div>
+ <ol>
+  <li><h3>Discovery</h3><p>We walk through your current process with the people who use it and agree on what needs to change.</p></li>
+  <li><h3>Design</h3><p>We map the user journey, data and integrations, then agree on the scope of the first release.</p></li>
+  <li><h3>Engineering</h3><p>We build in stages and test each feature against real scenarios with your team.</p></li>
+  <li><h3>Launch & support</h3><p>We deploy the software, train your team and agree on a plan for support and updates.</p></li>
+ </ol>
+</div></section>
+<section id="about" class="section">
+ <div class="wrap about">
+  <img src="art/islamabad.webp" loading="lazy" alt="A sunlit workspace overlooking leafy hillside neighborhoods" width="762" height="506">
+  <div><div class="kicker">About Crownix</div><h2>Software engineering<br>from Islamabad</h2>
+  <p>Crownix Technologies is a software engineering company based in Islamabad, Pakistan. We build applications, connect business systems and automate repetitive work for organizations across all industries.</p>
+  <p>Some projects start with a new product. Others start with two systems that need to share data or a process that takes hours every week. We work with your team to decide where software can make the biggest difference.</p>
+  <a class="text-link" href="#contact">Talk to our team</a></div>
+ </div>
+</section>
+<section class="section wrap faq" id="faq">
+ <h2>Common questions</h2>
+ <div>
+  <details><summary>Can you work with our existing software?</summary><p>Yes. We review how your systems share data, then recommend an approach. We can connect applications through APIs or use UiPath to automate steps in older systems.</p></details>
+  <details><summary>How do you estimate cost and delivery time?</summary><p>We look at the features, integrations and testing you need. We then outline the work, timing and cost for each stage so you can decide what to build first.</p></details>
+  <details><summary>What happens after launch?</summary><p>We document the system and walk your team through day-to-day operations. Ongoing support can include monitoring, bug fixes and new features.</p></details>
+  <details><summary>What do you need to get started?</summary><p>Tell us who will use the software, the problem you want to solve and which tools you use today. A short description is enough to <a href="#inquiry">start a conversation</a>.</p></details>
+ </div>
+</section>
 </main>
 <footer id="contact"><div class="wrap"><div class="contact-layout section">
  <div class="contact-title"><h2>Let’s talk about<br>your project<span>.</span></h2>
- <p>Tell us what you’d like to build, connect or automate.</p></div>
+ <p>Tell us about your industry and what you’d like to build, connect or automate.</p></div>
  <div class="contact-visual">
  <img class="meeting" src="art/conversation.webp" width="1230" height="820" loading="lazy" alt="A software project discussion over a laptop and interface sketches">
  <div class="channels">
@@ -203,14 +174,18 @@
  <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="2.8"/><path d="M19.5 10c0 4.6-7.5 12-7.5 12S4.5 14.6 4.5 10a7.5 7.5 0 0 1 15 0Z"/></svg>Islamabad, Pakistan</span>
  </div></div>
  <div class="brief" id="inquiry"><label for="topic">I’m interested in</label>
- <div class="select"><select id="topic"><option>Discussing a project</option><option >Robotic Process Automation (RPA)</option><option >AI solutions & integration</option><option >Data analytics & dashboards</option><option >API & system integration</option><option >Custom software development</option><option >Web development</option><option >Mobile app development</option><option >E-commerce solutions</option><option >Technology consulting</option><option >UI/UX & product design</option><option >Cloud & DevOps</option><option >QA & test automation</option></select></div>
- <label for="message">Project details</label><textarea rows="3" id="message" maxlength="1000" placeholder="What would you like to change?"></textarea>
+ <div class="select"><select id="topic"><option>Discussing a project</option><option id="sector-option">Software for my industry</option><option >Robotic Process Automation (RPA)</option><option >AI solutions & integration</option><option >Data analytics & dashboards</option><option >API & system integration</option><option >Custom software development</option><option >Web development</option><option >Mobile app development</option><option >E-commerce solutions</option><option >Technology consulting</option><option >UI/UX & product design</option><option >Cloud & DevOps</option><option >QA & test automation</option></select></div>
+ <div id="industry-detail" hidden>
+  <label for="industry-name">Your industry <small>(optional)</small></label>
+  <input id="industry-name" type="text" maxlength="100" placeholder="Enter your industry">
+ </div>
+ <label for="message">Project details</label><textarea rows="3" id="message" maxlength="1000" placeholder="What would you like to build or improve?"></textarea>
  <div class="cta"><a id="email" class="btn" href="mailto:crownixtechnologies@gmail.com">Draft email</a><a id="whatsapp" class="btn line" target="_blank" rel="noopener noreferrer" href="https://wa.me/923175972047">Open WhatsApp</a></div>
  <small>Review and send your message in the app you choose.</small></div>
-</div><div class="end">    <a class="logo" href="#home" aria-label="Crownix Technologies home"><svg aria-hidden="true"><use href="#mark"/></svg><span>Crownix<small>TECHNOLOGIES</small></span></a><div><a href="#services">Services</a><a href="#industries">Industries</a><a href="#work">Our work</a><a href="#about">About us</a></div><a href="#content">Back to top</a></div></div></footer>
+</div><div class="end">    <a class="logo" href="#home" aria-label="Crownix Technologies home"><svg aria-hidden="true"><use href="#mark"/></svg><span>Crownix<small>TECHNOLOGIES</small></span></a><div><a href="#services">Services</a><a href="#industries">Industries</a><a href="#process">How we work</a><a href="#about">About us</a></div><a href="#content">Back to top</a></div></div></footer>
 <div class="dock" id="dock" role="group" aria-label="Project contact options"><a href="#inquiry">Start a project</a><a href="https://wa.me/923175972047" target="_blank" rel="noopener noreferrer">WhatsApp</a></div>
 <script>
-// Keep quick actions clear of the industry demo links, opening film and contact form.
+// Keep quick actions clear of the industry service links, opening film and contact form.
 if ("IntersectionObserver" in window) {
  const bar = document.getElementById("dock");
  const visibleSections = new Set();
@@ -224,40 +199,5 @@ if ("IntersectionObserver" in window) {
  for(const id of ["home","usecase","contact"]) monitor.observe(document.getElementById(id));
 }
 </script>
-<dialog id="demo" aria-labelledby="demo-title">
- <button class="close" aria-label="Close demo"><svg aria-hidden="true"><use href="#close"/></svg></button>
- <div class="demo-content"></div>
-</dialog>
-<template id="reel-jobs"><span class="poster" aria-hidden="true">
-          <span class="job-card">
-            <span class="mock-brand"><svg><use href="#joblogo"/></svg> JobHunter AI</span>
-            <span class="eyeline">Top match</span>
-            <span class="role-title">Product designer</span>
-            <span class="mini">Remote &nbsp; · &nbsp; Full time</span>
-            <span class="skills"><i>Figma</i><i>Prototyping</i><i>UX</i></span>
-            <span class="match"><svg viewBox="0 0 100 100"><circle r="45" cx="50" cy="50"/><circle class="ring" r="45" cx="50" cy="50" pathLength="100" stroke-dasharray="94 100"/></svg><b>94%</b><small>match</small></span>
-          </span>
-        </span></template>
-<template id="reel-farm"><span class="poster" aria-hidden="true">
-         <span class="agri-phone">
-           <span class="mock-brand"><svg><use href="#leaf"/></svg> SmartAgri</span>
-           <span class="field-card"><span class="eyeline">North field</span><span class="role-title">Wheat</span>
-            <span class="temp"><svg><use href="#sun"/></svg>24°</span>
-            <span class="land"></span>
-           </span>
-           <span class="field-stats"><span>Area<b>8 acres</b></span><span>Stage<b>Flowering</b></span></span>
-         </span>
-        </span></template>
-<dialog id="reel" aria-label="Crownix showreel">
- <div class="stage">
-  <div id="chapters" aria-hidden="true"></div>
-  <span class="reel-brand"><svg aria-hidden="true"><use href="#mark"/></svg> Crownix</span>
-  <button class="close" aria-label="Close showreel"><svg aria-hidden="true"><use href="#close"/></svg></button>
-  <div class="transport"><button id="toggle-reel" aria-label="Pause showreel"><svg aria-hidden="true"><use href="#pause"/></svg></button>
-  <input type="range" id="scrubber" min="0" max="24" value="0" step=".05" aria-label="Showreel position">
-  <span id="clock">00:00 / 00:24</span></div>
-  <p class="sr">Crownix Technologies designs software in Islamabad. The reel shows JobHunter AI matching skills to roles, SmartAgri tracking crops and a workflow turning invoices into records.</p>
- </div>
-</dialog>
 </body>
 </html>
